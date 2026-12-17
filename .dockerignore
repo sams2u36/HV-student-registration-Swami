@@ -1,0 +1,10 @@
+.git
+.github
+venv
+__pycache__
+*.pyc
+.env
+*.pem
+.pytest_cache
+Jenkinsfile
+README.md

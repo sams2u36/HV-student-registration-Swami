@@ -59,7 +59,15 @@ def delete_student(student_id):
     mongo.db.students.delete_one({"_id": ObjectId(student_id)})
     return redirect(url_for('index'))
 
+@app.route('/health')
+def health():
+    try:
+        mongo.cx.admin.command('ping')
+        return {"status": "healthy", "database": "connected"}, 200
+    except Exception:
+        return {"status": "unhealthy", "database": "unreachable"}, 503
+
+
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", debug=True, port=5000)
-
-
