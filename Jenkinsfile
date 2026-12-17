@@ -11,11 +11,11 @@ pipeline {
 
     environment {
         AWS_REGION   = 'ap-south-1'
-        ECR_REGISTRY = '<ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com'
-        ECR_REPO     = '<ECR_REPO_NAME>'
+        ECR_REGISTRY = '683872723526.dkr.ecr.ap-south-1.amazonaws.com'
+        ECR_REPO     = 'student-registration'
         CONTAINER    = 'student-app'
         APP_PORT     = '5000'
-        NOTIFY_TO    = '<your-email@gmail.com>'
+        NOTIFY_TO    = 'sams2u36@gmail.com'
     }
 
     stages {
@@ -98,7 +98,7 @@ pipeline {
                             docker run -d --name $CONTAINER --restart unless-stopped -p $APP_PORT:5000 -e MONGO_URI -e SECRET_KEY $IMAGE_URI
                             docker image prune -f
                             REMOTE
-                        '''.stripIndent())
+                            '''.stripIndent())
                     }
                 }
             }
