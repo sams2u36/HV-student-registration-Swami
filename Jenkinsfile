@@ -98,7 +98,7 @@ pipeline {
                             docker run -d --name $CONTAINER --restart unless-stopped -p $APP_PORT:5000 -e MONGO_URI -e SECRET_KEY $IMAGE_URI
                             docker image prune -f
                             REMOTE
-                        '''.stripIndent())
+                            '''.stripIndent())
                     }
                 }
             }
